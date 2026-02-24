@@ -1,23 +1,48 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "./style.css";
 
-import liftBG from "../../assets/Hydraulic-Passenger-Lift.jpg"
 
 export default function MainPage() {
-  const flor = [1, 2, 3, 4, 5];
   const [isDoorOpen, setIsDoorOpen] = useState<boolean>(false);
+  const flor:{flor:string}[] = [
+    {
+      flor:"0px",
+    },
+    {
+      flor:"190px",
+    },
+    {
+      flor:"380px",
+    },
+    {
+      flor:"570px",
+    },
+    {
+      flor:"745px",
+    },
+  ];
+
+  const handleFlorClick=(florVal:any,florIndex:number)=>{
+    console.log(florVal.flor, florIndex);
+    const car = document.querySelector<HTMLElement>("#car");
+    if(car){
+      car.style.transform = `translateY(${florVal.flor})`
+    }  
+
+  }
+
 
   return (
     <>
       <div className="mainPageSection">
         <div className="mainColam">
           <div className="florNumBox">
-            {flor.map((val) => (
-              <div>{val}</div>
+            {flor.map((val,i) => (
+              <div className="florNum" onClick={()=>handleFlorClick(val,i+1)}>{i+1}</div>
             ))}
           </div>
 
-          <div className="liftCar">
+          <div id="car" className="liftCar">
             <div className="doorFrame">
               <div className={isDoorOpen ? "doorL" : "doorL doorLClose"}></div>
               <div className={isDoorOpen ? "doorR" : "doorR doorRClose"}></div>

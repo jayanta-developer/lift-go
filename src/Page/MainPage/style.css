@@ -21,9 +21,14 @@
   top: 0;
   height: 100%;
 }
-.florNumBox > div {
+.florNum {
   height: 20%;
   padding: 0px 2px;
+  color: #000;
+}
+.florNum:hover{
+  color: red;
+  cursor: pointer;
 }
 
 /* Car  */
@@ -32,9 +37,10 @@
   height: 200px;
   background-image: url(../../assets/Hydraulic-Passenger-Lift.jpg);
   background-repeat: no-repeat;
-  background-size: cover;
-  
+  background-size: cover;  
   position: relative;
+  /* transform: translateY(100px);  */
+  transition: all 0.6s cubic-bezier(0, 0, 0.41, 1.11);
 }
 .doorFrame{
   width: 100%;
