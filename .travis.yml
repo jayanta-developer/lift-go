@@ -1,0 +1,9 @@
+sudo: required
+services:
+  - docker
+
+before_install: 
+  - docker build -t  jayanta-developer/lift-go -f Dockerfile.dev .
+
+script: 
+  - docker run jayanta-developer/lift-go npm run test -- --coverage
